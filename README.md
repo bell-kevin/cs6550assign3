@@ -2,6 +2,8 @@
 
 # 
 
+https://www.mpgcamb.com/wp-content/uploads/2024/12/Abraham-Silberschatz-Henry-F.-Korth-S.-Sudarshan-Database-System-Concepts-McGraw-Hill-Education-2019.pdf
+
 
 Skip To Content
 Dashboard
