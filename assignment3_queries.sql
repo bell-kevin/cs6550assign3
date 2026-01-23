@@ -69,12 +69,9 @@ LEFT JOIN advisor AS a
 WHERE a.s_ID IS NULL
 ORDER BY s.ID;
 
--- 3: Add a student to two tables and list students who did not submit any assignments.
+-- 3: Add a student and list students who did not submit any assignments.
 INSERT INTO student (ID, name, dept_name, tot_cred)
 VALUES ('99999', 'No Submission', NULL, 0);
-
-INSERT INTO advisor (s_ID, i_ID)
-VALUES ('99999', NULL);
 
 SELECT
     s.ID,
@@ -100,10 +97,10 @@ ORDER BY i.name, c.title;
 SELECT
     s.building,
     s.room_number,
-    COUNT(*) AS course_count
+    COUNT(DISTINCT s.course_id) AS course_count
 FROM section AS s
 GROUP BY s.building, s.room_number
-HAVING COUNT(*) > 3
+HAVING COUNT(DISTINCT s.course_id) > 3
 ORDER BY s.building, s.room_number;
 
 -- 6: Each course title and number of students registered so far.
