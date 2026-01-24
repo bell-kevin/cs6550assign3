@@ -97,20 +97,20 @@ LEFT JOIN course AS c
     ON t.course_id = c.course_id
 ORDER BY i.name, c.title;
 
--- 5: Rooms with more than 3 courses scheduled, sorted by building.
+-- 5: Rooms with more than 3 distinct courses scheduled, sorted by building.
 SELECT
     s.building,
     s.room_number,
-    COUNT(*) AS course_count
+    COUNT(DISTINCT s.course_id) AS course_count
 FROM section AS s
 GROUP BY s.building, s.room_number
-HAVING COUNT(*) > 3
+HAVING COUNT(DISTINCT s.course_id) > 3
 ORDER BY s.building, s.room_number;
 
 -- 6: Each course title and number of students registered so far.
 SELECT
     c.title,
-    COUNT(t.ID) AS num_students
+    COUNT(DISTINCT t.ID) AS num_students
 FROM course AS c
 LEFT JOIN takes AS t
     ON c.course_id = t.course_id
