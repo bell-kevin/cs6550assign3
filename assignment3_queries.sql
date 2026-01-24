@@ -69,12 +69,13 @@ LEFT JOIN advisor AS a
 WHERE a.s_ID IS NULL
 ORDER BY s.ID;
 
--- 3: Add a student and list students who did not submit any assignments.
+-- 3: Add a student (student + advisor) and list students who did not submit any assignments.
 INSERT INTO student (ID, name, dept_name, tot_cred)
 VALUES ('99999', 'No Submission', NULL, 0);
 
 INSERT INTO advisor (s_ID, i_ID)
-VALUES ('99999', NULL);
+SELECT '99999', MIN(ID)
+FROM instructor;
 
 SELECT
     s.ID,
