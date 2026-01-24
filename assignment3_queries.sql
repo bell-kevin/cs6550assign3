@@ -100,10 +100,10 @@ ORDER BY i.name, c.title;
 SELECT
     s.building,
     s.room_number,
-    COUNT(DISTINCT s.course_id) AS course_count
+    COUNT(*) AS course_count
 FROM section AS s
 GROUP BY s.building, s.room_number
-HAVING COUNT(DISTINCT s.course_id) > 3
+HAVING COUNT(*) > 3
 ORDER BY s.building, s.room_number;
 
 -- 6: Each course title and number of students registered so far.
