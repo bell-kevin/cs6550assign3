@@ -73,6 +73,9 @@ ORDER BY s.ID;
 INSERT INTO student (ID, name, dept_name, tot_cred)
 VALUES ('99999', 'No Submission', NULL, 0);
 
+INSERT INTO advisor (s_ID, i_ID)
+VALUES ('99999', NULL);
+
 SELECT
     s.ID,
     s.name
